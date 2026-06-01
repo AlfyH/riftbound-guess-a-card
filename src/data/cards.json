@@ -1,0 +1,202 @@
+[
+  {
+    "id": "card-001",
+    "name": "Ember Drake",
+    "imageUrl": "https://picsum.photos/seed/card001/400/560",
+    "cost": 3,
+    "runes": ["fire"],
+    "type": "Creature"
+  },
+  {
+    "id": "card-002",
+    "name": "Frost Sentinel",
+    "imageUrl": "https://picsum.photos/seed/card002/400/560",
+    "cost": 2,
+    "runes": ["ice"],
+    "type": "Creature"
+  },
+  {
+    "id": "card-003",
+    "name": "Stormcaller",
+    "imageUrl": "https://picsum.photos/seed/card003/400/560",
+    "cost": 4,
+    "runes": ["storm"],
+    "type": "Spell"
+  },
+  {
+    "id": "card-004",
+    "name": "Verdant Wisp",
+    "imageUrl": "https://picsum.photos/seed/card004/400/560",
+    "cost": 1,
+    "runes": ["nature"],
+    "type": "Creature"
+  },
+  {
+    "id": "card-005",
+    "name": "Shadow Reaper",
+    "imageUrl": "https://picsum.photos/seed/card005/400/560",
+    "cost": 5,
+    "runes": ["shadow"],
+    "type": "Creature"
+  },
+  {
+    "id": "card-006",
+    "name": "Iron Bulwark",
+    "imageUrl": "https://picsum.photos/seed/card006/400/560",
+    "cost": 3,
+    "runes": ["steel"],
+    "type": "Structure"
+  },
+  {
+    "id": "card-007",
+    "name": "Tidecaller",
+    "imageUrl": "https://picsum.photos/seed/card007/400/560",
+    "cost": 4,
+    "runes": ["water"],
+    "type": "Spell"
+  },
+  {
+    "id": "card-008",
+    "name": "Sunforge Paladin",
+    "imageUrl": "https://picsum.photos/seed/card008/400/560",
+    "cost": 6,
+    "runes": ["light", "fire"],
+    "type": "Creature"
+  },
+  {
+    "id": "card-009",
+    "name": "Voidwalker",
+    "imageUrl": "https://picsum.photos/seed/card009/400/560",
+    "cost": 5,
+    "runes": ["shadow", "storm"],
+    "type": "Creature"
+  },
+  {
+    "id": "card-010",
+    "name": "Runic Turret",
+    "imageUrl": "https://picsum.photos/seed/card010/400/560",
+    "cost": 2,
+    "runes": ["steel"],
+    "type": "Structure"
+  },
+  {
+    "id": "card-011",
+    "name": "Gloomspire",
+    "imageUrl": "https://picsum.photos/seed/card011/400/560",
+    "cost": 3,
+    "runes": ["shadow"],
+    "type": "Structure"
+  },
+  {
+    "id": "card-012",
+    "name": "Blazing Archer",
+    "imageUrl": "https://picsum.photos/seed/card012/400/560",
+    "cost": 2,
+    "runes": ["fire"],
+    "type": "Creature"
+  },
+  {
+    "id": "card-013",
+    "name": "Glacial Titan",
+    "imageUrl": "https://picsum.photos/seed/card013/400/560",
+    "cost": 7,
+    "runes": ["ice"],
+    "type": "Creature"
+  },
+  {
+    "id": "card-014",
+    "name": "Thornweave",
+    "imageUrl": "https://picsum.photos/seed/card014/400/560",
+    "cost": 3,
+    "runes": ["nature"],
+    "type": "Spell"
+  },
+  {
+    "id": "card-015",
+    "name": "Tempest Warden",
+    "imageUrl": "https://picsum.photos/seed/card015/400/560",
+    "cost": 4,
+    "runes": ["storm", "ice"],
+    "type": "Creature"
+  },
+  {
+    "id": "card-016",
+    "name": "Lumencast",
+    "imageUrl": "https://picsum.photos/seed/card016/400/560",
+    "cost": 1,
+    "runes": ["light"],
+    "type": "Spell"
+  },
+  {
+    "id": "card-017",
+    "name": "Ironclad Golem",
+    "imageUrl": "https://picsum.photos/seed/card017/400/560",
+    "cost": 6,
+    "runes": ["steel"],
+    "type": "Creature"
+  },
+  {
+    "id": "card-018",
+    "name": "Mireveil",
+    "imageUrl": "https://picsum.photos/seed/card018/400/560",
+    "cost": 2,
+    "runes": ["shadow", "nature"],
+    "type": "Spell"
+  },
+  {
+    "id": "card-019",
+    "name": "Cinderpeak Phoenix",
+    "imageUrl": "https://picsum.photos/seed/card019/400/560",
+    "cost": 8,
+    "runes": ["fire", "light"],
+    "type": "Creature"
+  },
+  {
+    "id": "card-020",
+    "name": "Riftstone Seer",
+    "imageUrl": "https://picsum.photos/seed/card020/400/560",
+    "cost": 5,
+    "runes": ["storm", "shadow"],
+    "type": "Creature"
+  },
+  {
+    "id": "card-021",
+    "name": "Coralwarden",
+    "imageUrl": "https://picsum.photos/seed/card021/400/560",
+    "cost": 4,
+    "runes": ["water", "nature"],
+    "type": "Creature"
+  },
+  {
+    "id": "card-022",
+    "name": "Ashen Wraith",
+    "imageUrl": "https://picsum.photos/seed/card022/400/560",
+    "cost": 3,
+    "runes": ["fire", "shadow"],
+    "type": "Creature"
+  },
+  {
+    "id": "card-023",
+    "name": "Snowmantle",
+    "imageUrl": "https://picsum.photos/seed/card023/400/560",
+    "cost": 2,
+    "runes": ["ice"],
+    "type": "Spell"
+  },
+  {
+    "id": "card-024",
+    "name": "Duskblade Assassin",
+    "imageUrl": "https://picsum.photos/seed/card024/400/560",
+    "cost": 3,
+    "runes": ["shadow"],
+    "type": "Creature"
+  },
+  {
+    "id": "card-025",
+    "name": "Galeforged Hawk",
+    "imageUrl": "https://picsum.photos/seed/card025/400/560",
+    "cost": 2,
+    "runes": ["storm"],
+    "type": "Creature"
+  }
+]

@@ -1,0 +1,684 @@
+/* ─── CSS Custom Properties ─────────────────────────────────────────────── */
+:root {
+  --bg-primary: #0d1117;
+  --bg-secondary: #161b22;
+  --bg-card: #1c2333;
+  --bg-card-hover: #243044;
+  --text-primary: #e2e8f0;
+  --text-secondary: #8b949e;
+  --text-muted: #586069;
+  --accent: #c9a84c;
+  --accent-hover: #e0c068;
+  --success: #3fb950;
+  --success-bg: #0d2818;
+  --danger: #f85149;
+  --danger-bg: #2d0f0f;
+  --border: #30363d;
+  --tile-hidden: #1c2333;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+  --font: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Height of the bottom sheet peeking above viewport bottom */
+  --sheet-peek: 88px;
+}
+
+/* ─── Reset ──────────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100dvh;
+  line-height: 1.5;
+  /* Prevent overscroll bounce revealing the background on iOS */
+  overscroll-behavior: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  cursor: pointer;
+  font: inherit;
+  border: none;
+  background: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+ul {
+  list-style: none;
+}
+
+/* ─── Keyframe Animations ────────────────────────────────────────────────── */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes bannerIn {
+  from { opacity: 0; transform: scale(0.94) translateY(-10px); }
+  to   { opacity: 1; transform: scale(1)    translateY(0); }
+}
+
+@keyframes guessIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pipPop {
+  0%   { transform: scale(1); }
+  45%  { transform: scale(1.65); }
+  100% { transform: scale(1); }
+}
+
+/* ─── Page Layout ────────────────────────────────────────────────────────── */
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+/* ─── Header ─────────────────────────────────────────────────────────────── */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 1rem;
+  /* Respect notch on landscape orientation */
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 600px;
+  margin: 0 auto;
+  gap: 0.5rem;
+}
+
+.header__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.header__logo {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.header__title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+}
+
+.header__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.header__badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.header__badge--streak {
+  color: #f97316;
+  border-color: #7c2d12;
+  background: #1c0a04;
+}
+
+.header__badge--won {
+  color: var(--success);
+  border-color: #1a4731;
+  background: var(--success-bg);
+}
+
+.header__badge--lost {
+  color: var(--danger);
+  border-color: #4a1010;
+  background: var(--danger-bg);
+}
+
+/* ─── Daily Game Container ───────────────────────────────────────────────── */
+.daily-game {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── Focal Area (image + pips + history) ───────────────────────────────── */
+.daily-game__focal {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem 1rem 1.25rem;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* When the bottom sheet is active, add space so content isn't hidden under it */
+.daily-game__focal--has-sheet {
+  padding-bottom: calc(var(--sheet-peek) + 1rem);
+}
+
+/* ─── Result Banners ─────────────────────────────────────────────────────── */
+.daily-game__banner {
+  width: 100%;
+  max-width: 400px;
+  border-radius: var(--radius-md);
+  padding: 1rem 1.25rem;
+  text-align: center;
+  border: 1px solid;
+  animation: bannerIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.daily-game__banner--won {
+  background: var(--success-bg);
+  border-color: #1a4731;
+}
+
+.daily-game__banner--lost {
+  background: var(--danger-bg);
+  border-color: #4a1010;
+}
+
+.daily-game__banner-headline {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.daily-game__banner--won  .daily-game__banner-headline { color: var(--success); }
+.daily-game__banner--lost .daily-game__banner-headline { color: var(--danger); }
+
+.daily-game__banner-card {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 0.2rem;
+}
+
+.daily-game__banner-sub {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* ─── Reveal Section ─────────────────────────────────────────────────────── */
+.daily-game__reveal {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+/* ─── Guess Pips ─────────────────────────────────────────────────────────── */
+.daily-game__pips {
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.daily-game__pip {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.daily-game__pip--correct {
+  background: var(--success);
+  border-color: var(--success);
+  animation: pipPop 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.daily-game__pip--wrong {
+  background: var(--danger);
+  border-color: var(--danger);
+  animation: pipPop 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ─── Image Reveal ───────────────────────────────────────────────────────── */
+.image-reveal {
+  position: relative;
+  /* Fills nicely on mobile, capped on desktop */
+  width: min(260px, 72vw);
+  aspect-ratio: 5 / 7;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow), 0 0 0 1px var(--border);
+  background: var(--bg-card);
+}
+
+.image-reveal__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.image-reveal__overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  gap: 1px;
+}
+
+.image-reveal__tile {
+  background: var(--tile-hidden);
+  opacity: 1;
+  transition: opacity 0.45s ease;
+}
+
+.image-reveal__tile--revealed {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ─── Bottom Sheet ───────────────────────────────────────────────────────── */
+
+.bottom-sheet {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  box-shadow: 0 -6px 30px rgba(0, 0, 0, 0.5);
+  /* Slide so only the peek area is visible */
+  transform: translateY(calc(100% - var(--sheet-peek)));
+  transition: transform 0.36s cubic-bezier(0.32, 0.72, 0, 1);
+  will-change: transform;
+  /* Safe area padding for notched phones (home indicator) */
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.bottom-sheet--open {
+  transform: translateY(0);
+}
+
+/* Dimmed backdrop when sheet is expanded */
+.bottom-sheet__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 199;
+  background: rgba(0, 0, 0, 0.5);
+  animation: fadeIn 0.22s ease both;
+}
+
+/* Handle row — full-width tap target to toggle */
+.bottom-sheet__handle-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 40px;
+  padding: 10px 0 6px;
+  flex-shrink: 0;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  transition: background 0.15s;
+}
+
+.bottom-sheet__handle-wrap:active {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.bottom-sheet__handle {
+  display: block;
+  width: 36px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border);
+  transition: width 0.2s ease, background 0.2s ease;
+}
+
+.bottom-sheet__handle-wrap:hover .bottom-sheet__handle,
+.bottom-sheet__handle-wrap:focus-visible .bottom-sheet__handle {
+  width: 48px;
+  background: var(--text-muted);
+}
+
+/* Search bar — always visible in the peek state */
+.bottom-sheet__search-wrap {
+  padding: 0 1rem 0.75rem;
+  flex-shrink: 0;
+}
+
+/* Scrollable card list */
+.bottom-sheet__cards {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 200px;
+  max-height: 46dvh;
+  padding: 0 0.75rem 1.5rem;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+/* ─── Guess History ──────────────────────────────────────────────────────── */
+.guess-history {
+  width: 100%;
+  max-width: 420px;
+}
+
+.guess-history__title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.guess-history__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.guess-history__item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  border: 1px solid var(--border);
+  animation: guessIn 0.3s ease-out both;
+}
+
+/* Staggered entrance — only noticeable on first paint / new items */
+.guess-history__item:nth-child(1) { animation-delay:   0ms; }
+.guess-history__item:nth-child(2) { animation-delay:  40ms; }
+.guess-history__item:nth-child(3) { animation-delay:  80ms; }
+.guess-history__item:nth-child(4) { animation-delay: 120ms; }
+.guess-history__item:nth-child(5) { animation-delay: 160ms; }
+.guess-history__item:nth-child(6) { animation-delay: 200ms; }
+
+.guess-history__item--correct {
+  background: var(--success-bg);
+  border-color: #1a4731;
+}
+
+.guess-history__item--wrong {
+  background: var(--bg-secondary);
+}
+
+.guess-history__icon {
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.guess-history__name {
+  font-weight: 600;
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.guess-history__detail {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+/* ─── Search Bar ─────────────────────────────────────────────────────────── */
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.6rem 0.75rem;
+  transition: border-color 0.2s;
+}
+
+.search-bar:focus-within {
+  border-color: var(--accent);
+}
+
+.search-bar__icon {
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.search-bar__input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  /* 16px prevents iOS Safari from auto-zooming on focus */
+  font-size: 16px;
+  min-width: 0;
+  touch-action: manipulation;
+}
+
+.search-bar__input::placeholder {
+  color: var(--text-muted);
+}
+
+/* Remove default iOS "x" button inside search inputs */
+.search-bar__input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.search-bar__clear {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  /* Minimum 44×44 tap target */
+  min-width: 36px;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  transition: color 0.15s, background 0.15s;
+}
+
+.search-bar__clear:hover,
+.search-bar__clear:focus-visible {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* ─── Card Grid ──────────────────────────────────────────────────────────── */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+}
+
+.card-grid__empty {
+  text-align: center;
+  padding: 1.5rem;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  grid-column: 1 / -1;
+}
+
+/* ─── Card Tile ──────────────────────────────────────────────────────────── */
+.card-tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.75rem;
+  text-align: left;
+  transition: background 0.15s, border-color 0.15s, opacity 0.2s, transform 0.1s;
+  min-width: 0;
+  width: 100%;
+  /* Generous minimum height for easy tapping */
+  min-height: 64px;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.card-tile:not(:disabled):hover {
+  background: var(--bg-card-hover);
+  border-color: var(--accent);
+}
+
+/* Tactile press feedback */
+.card-tile:not(:disabled):active {
+  transform: scale(0.96);
+}
+
+.card-tile--guessed {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.card-tile__img {
+  width: 38px;
+  height: 53px;
+  object-fit: cover;
+  border-radius: 4px;
+  flex-shrink: 0;
+  background: var(--bg-secondary);
+}
+
+.card-tile__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.card-tile__name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-primary);
+}
+
+.card-tile__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.card-tile__type {
+  font-size: 0.68rem;
+  color: var(--text-secondary);
+}
+
+.card-tile__cost {
+  font-size: 0.68rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.card-tile__runes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+}
+
+.card-tile__rune {
+  font-size: 0.6rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  padding: 0.1rem 0.35rem;
+  border-radius: 999px;
+  color: #fff;
+  opacity: 0.9;
+}
+
+.card-tile__overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: var(--radius-sm);
+  pointer-events: none;
+}
+
+/* ─── Responsive ─────────────────────────────────────────────────────────── */
+
+@media (min-width: 420px) {
+  .image-reveal {
+    width: min(290px, 72vw);
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 600px) {
+  /* Center the fixed bottom sheet on wider screens */
+  .bottom-sheet {
+    left: 50%;
+    width: 600px;
+    transform: translateX(-50%) translateY(calc(100% - var(--sheet-peek)));
+  }
+
+  .bottom-sheet--open {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .image-reveal {
+    width: 300px;
+  }
+
+  .daily-game__focal {
+    padding-top: 2rem;
+  }
+
+  .bottom-sheet__cards {
+    max-height: 42dvh;
+  }
+}
